@@ -6,7 +6,7 @@ Links to Indico: [Repo](https://github.com/indico/indico.git) | [Documentation](
 
 ## Quick Start
 
-Use the [Indico Docker container](https://github.com/indico/indico-containers) for the easiest setup. Currently tested for Ubuntu 22.04
+Use the [Indico Docker container](https://github.com/indico/indico-containers) for the easiest setup. Currently tested for Ubuntu 22.04.
 
 ### Requirements
 
@@ -17,16 +17,38 @@ Use the [Indico Docker container](https://github.com/indico/indico-containers) f
 | [Docker Compose](https://docs.docker.com/compose/install/linux/) | `docker-compose-plugin` | `latest` | Container Orchestration |
 | [nginx](https://nginx.org) | `nginx` | `latest` | Proxy/Reverse Proxy |
 
+### Install Dependencies
 
+```sh
+# Docker repo keyring
+sudo apt-get -y update && sudo apt-get -y install ca-certificates curl
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+
+# Add Docker repo to apt sources
+echo \
+  "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu \
+  $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}") stable" | \
+  sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+sudo apt-get -y update
+
+sudo apt-get install -y git nginx docker.io docker-compose-plugin
+```
+
+### Download Files
 
 ```sh
 git clone https://github.com/indico/indico-containers.git
+cd indico-containers
+```
+
+### Configure NGINX
+
+```sh
 
 ```
 
 
 ## Development
 
-
-
-##
