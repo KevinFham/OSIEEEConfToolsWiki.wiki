@@ -8,6 +8,10 @@ Links to Indico: [Repo](https://github.com/indico/indico.git) | [Documentation](
 
 Use the [Indico Docker container](https://github.com/indico/indico-containers) for the easiest setup. Currently tested for Ubuntu 22.04.
 
+#### File Location Setup:
+- `/opt/indico`: Indico Directory
+- `/opt/nginx`: NGINX Files Directory
+
 ### Requirements
 
 | Software | Package Name | Version | Notes |
@@ -16,6 +20,10 @@ Use the [Indico Docker container](https://github.com/indico/indico-containers) f
 | Docker | `docker.io` | `latest` | Containerization |
 | [Docker Compose](https://docs.docker.com/compose/install/linux/) | `docker-compose-plugin` | `latest` | Container Orchestration |
 | [nginx](https://nginx.org) | `nginx` | `latest` | Proxy/Reverse Proxy |
+
+### DNS Setup
+
+something here
 
 ### Install Dependencies
 
@@ -39,9 +47,12 @@ sudo apt-get install -y git nginx docker.io docker-compose-plugin
 ### Download Files
 
 ```sh
+mkdir /opt/indico && cd /opt/indico
 git clone https://github.com/indico/indico-containers.git
-cd indico-containers
+cd indico-containers/indico-prod
 ```
+
+
 
 ### Configure NGINX
 
