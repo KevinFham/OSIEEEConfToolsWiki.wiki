@@ -52,7 +52,10 @@ git clone https://github.com/indico/indico-containers.git
 cd indico-containers/indico-prod
 ```
 
+### Configure `indico.conf`
 
+https://docs.getindico.io/en/latest/config/settings/#emails
+https://talk.getindico.io/t/issues-using-gmails-smtp-server-google-reduced-access-to-third-party-apps/3060
 
 ### Configure NGINX
 
