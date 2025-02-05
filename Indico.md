@@ -21,7 +21,7 @@ Step-by-step instructions for setting up the [Indico Docker container](https://g
 - `/opt/indico`: Indico Directory
 - `/opt/nginx`: NGINX Files Directory
 
-### DNS Setup
+### 1. DNS Setup
 
 If you expect your main domain name to point to the Indico conference tool, then all you need is an A record to forward @ traffic to the IP address of your Ubuntu machine.
 
@@ -29,7 +29,7 @@ Otherwise, use a subdomain to host the Indico tool. This can be done with an A r
 
 ![image](https://github.com/user-attachments/assets/d0aed73b-f491-41b3-ace3-44115bb82a6c)
 
-### Install Dependencies
+### 2. Install Dependencies
 
 ```sh
 # Docker repo keyring
@@ -48,7 +48,7 @@ sudo apt-get -y update
 sudo apt-get install -y git nginx docker.io docker-compose-plugin
 ```
 
-### Download Files
+### 3. Download Files
 
 ```sh
 mkdir /opt/indico && cd /opt/indico
@@ -56,7 +56,7 @@ git clone https://github.com/indico/indico-containers.git
 cd indico-containers/indico-prod
 ```
 
-### Configure `indico.conf` & Set Up SMTP Email Service
+### 4. Configure `indico.conf` & Set Up SMTP Email Service
 
 As per Indico Container's [quickstart](https://github.com/indico/indico-containers):
 
@@ -78,13 +78,37 @@ The resulting password is a 16 letter/digit passcode that is set directly into `
 
 Checkout more `indico.conf` settings in the [Indico Docs](https://docs.getindico.io/en/latest/config/settings/).
 
-### Configure NGINX
+### 5. Configure NGINX
+
+Create the NGINX config file `nginx.conf`, along with system links to the NGINX `sites-available` and `sites-enabled` folders
+
+- You can either keep a copy of your NGINX configuration file in both `/etc/nginx/sites-available` and `/etc/nginx/sites-enabled` or create a system link to your config file within `sites-available`/`sites-enabled`. It will be easier to create system links.
 
 ```sh
+mkdir /opt/nginx
+touch /opt/nginx/nginx.conf
+sudo ln -s /opt/nginx/nginx.conf /etc/nginx/sites-available
+sudo ln -s /opt/nginx/nginx.conf /etc/nginx/sites-enabled
 
+# Leftover from default NGINX install
+sudo unlink /etc/nginx/sites-enabled/default
 ```
 
-### Certbot
+If you're using your main domain name for Indico tool traffic, you only need to set up one server block within `nginx.conf` to point to Indico's web container at `localhost:9090`. Replace `YOUR_HOST_NAME` with your domain host name
+
+```conf
+server {
+    server_name YOUR_HOST_NAME;
+    location / {
+        proxy_set_header X-Forwarded-Host $http_host;
+        proxy_pass http://localhost:9090;
+    }
+}
+```
+
+If you're using a subdomain 
+
+### 6. Certbot
 
 ## Development
 
