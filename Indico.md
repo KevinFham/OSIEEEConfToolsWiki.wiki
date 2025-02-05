@@ -23,7 +23,11 @@ Step-by-step instructions for setting up the [Indico Docker container](https://g
 
 ### DNS Setup
 
-If you expect your main domain name to point to the Indico conference tool, then the 
+If you expect your main domain name to point to the Indico conference tool, then all you need is an A record to forward @ traffic to the IP address of your Ubuntu machine.
+
+Otherwise, use a subdomain to host the Indico tool. This can be done with an A record to forward Indico traffic to your Ubuntu machine.
+
+![image](https://github.com/user-attachments/assets/d0aed73b-f491-41b3-ace3-44115bb82a6c)
 
 ### Install Dependencies
 
@@ -80,6 +84,7 @@ Checkout more `indico.conf` settings in the [Indico Docs](https://docs.getindico
 
 ```
 
+### Certbot
 
 ## Development
 
