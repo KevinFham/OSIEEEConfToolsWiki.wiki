@@ -8,10 +8,6 @@ Links to Indico: [Repo](https://github.com/indico/indico.git) | [Documentation](
 
 Step-by-step instructions for setting up the [Indico Docker container](https://github.com/indico/indico-containers) fitted with Gmail as a SMTP email service. Currently tested for Ubuntu 22.04.
 
-#### File Location Setup:
-- `/opt/indico`: Indico Directory
-- `/opt/nginx`: NGINX Files Directory
-
 ### Requirements
 
 | Software | Package Name | Version | Notes |
@@ -21,9 +17,13 @@ Step-by-step instructions for setting up the [Indico Docker container](https://g
 | [Docker Compose](https://docs.docker.com/compose/install/linux/) | `docker-compose-plugin` | `latest` | Container Orchestration |
 | [nginx](https://nginx.org) | `nginx` | `latest` | Proxy/Reverse Proxy |
 
+#### File Location Setup:
+- `/opt/indico`: Indico Directory
+- `/opt/nginx`: NGINX Files Directory
+
 ### DNS Setup
 
-something here
+If you expect your main domain name to point to the Indico conference tool, then the 
 
 ### Install Dependencies
 
