@@ -94,19 +94,33 @@ sudo ln -s /opt/nginx/nginx.conf /etc/nginx/sites-enabled
 sudo unlink /etc/nginx/sites-enabled/default
 ```
 
-If you're using your main domain name for Indico tool traffic, you only need to set up one server block within `nginx.conf` to point to Indico's web container at `localhost:9090`. Replace `YOUR_HOST_NAME` with your domain host name
+- If you're using your main domain name for Indico tool traffic, you only need to set up one server block within `nginx.conf` to point to Indico's web container at `localhost:9090`. Replace `YOUR_HOST_NAME` with your domain host name
 
-```conf
-server {
-    server_name YOUR_HOST_NAME;
-    location / {
-        proxy_set_header X-Forwarded-Host $http_host;
-        proxy_pass http://localhost:9090;
+    ```conf
+    server {
+        server_name YOUR_HOST_NAME;
+        location / {
+            proxy_set_header X-Forwarded-Host $http_host;
+            proxy_pass http://localhost:9090;
+        }
     }
-}
-```
+    ```
 
-If you're using a subdomain 
+- If you're using a subdomain, you need to set up a separate server block from your main domain's server block to point to the Indico web container. Below will route all `indico` subdomain traffic to Indico.
+
+    ```conf
+    server {
+        server_name YOUR_HOST_NAME;
+        ...
+    }
+    server {
+        server_name indico.YOUR_HOST_NAME;
+        location / {
+            proxy_set_header X-Forwarded-Host $http_host;
+            proxy_pass http://localhost:9090;
+        }
+    }
+    ```
 
 ### 6. Certbot
 
