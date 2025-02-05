@@ -6,7 +6,7 @@ Links to Indico: [Repo](https://github.com/indico/indico.git) | [Documentation](
 
 ## Quick Start
 
-Step-by-step instructions for setting up the [Indico Docker container](https://github.com/indico/indico-containers) fit with SMTP email service using Gmail. Currently tested for Ubuntu 22.04.
+Step-by-step instructions for setting up the [Indico Docker container](https://github.com/indico/indico-containers) fitted with Gmail as a SMTP email service. Currently tested for Ubuntu 22.04.
 
 #### File Location Setup:
 - `/opt/indico`: Indico Directory
@@ -52,10 +52,27 @@ git clone https://github.com/indico/indico-containers.git
 cd indico-containers/indico-prod
 ```
 
-### Configure `indico.conf`
+### Configure `indico.conf` & Set Up SMTP Email Service
 
-https://docs.getindico.io/en/latest/config/settings/#emails
-https://talk.getindico.io/t/issues-using-gmails-smtp-server-google-reduced-access-to-third-party-apps/3060
+As per Indico Container's [quickstart](https://github.com/indico/indico-containers):
+
+Set a `SECRET_KEY` in the [`indico-prod/indico.conf`](https://github.com/indico/indico-containers/blob/master/indico-prod/indico.conf) file. You can generate one by running:
+
+```sh
+python3 -c 'import os; print(os.urandom(32))'
+```
+Set `SMTP_SERVER`, `SMTP_LOGIN`, `SMTP_PASSWORD`, and `SMTP_USE_TLS` in the [`indico-prod/indico.conf`](https://github.com/indico/indico-containers/blob/master/indico-prod/indico.conf) file. Using Gmail as an SMTP server requires an active `@gmail.com` account with Two-Factor Authentication enabled and an [App Password](https://support.google.com/accounts/answer/185833?sjid=2708367260131317948-AP) set up for signing in [[1]](#1).
+
+The resulting password is a 16 letter/digit passcode that is set directly into `SMTP_PASSWORD`. The `@gmail.com` account that this passcode is for is set into `SMTP_LOGIN`.
+
+| Variable | Value |
+| ------------- | ------------- |
+| `SMTP_SERVER` | ('smtp.gmail.com', 587) |
+| `SMTP_LOGIN` | 'fakeaccount<span>@</span>gmail.com' |
+| `SMTP_PASSWORD` | 'abcd efgh ijkl mnop' |
+| `SMTP_USE_TLS` | True |
+
+Checkout more `indico.conf` settings in the [Indico Docs](https://docs.getindico.io/en/latest/config/settings/).
 
 ### Configure NGINX
 
@@ -66,3 +83,5 @@ https://talk.getindico.io/t/issues-using-gmails-smtp-server-google-reduced-acces
 
 ## Development
 
+## References
+<a id="1">[1]</a> https://talk.getindico.io/t/issues-using-gmails-smtp-server-google-reduced-access-to-third-party-apps/3060
