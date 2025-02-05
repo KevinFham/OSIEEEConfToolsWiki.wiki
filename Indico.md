@@ -6,7 +6,7 @@ Links to Indico: [Repo](https://github.com/indico/indico.git) | [Documentation](
 
 ## Quick Start
 
-Use the [Indico Docker container](https://github.com/indico/indico-containers) for the easiest setup. Currently tested for Ubuntu 22.04.
+Step-by-step instructions for setting up the [Indico Docker container](https://github.com/indico/indico-containers) fit with SMTP email service using Gmail. Currently tested for Ubuntu 22.04.
 
 #### File Location Setup:
 - `/opt/indico`: Indico Directory
