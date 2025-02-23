@@ -65,3 +65,5 @@ install and configure phpmyadmin ([ref1](https://ubuntu.com/server/docs/how-to-i
 sudo apt install phpmyadmin
 sudo ln -s /usr/share/phpmyadmin /location/to/wordpress/phpmyadmin
 ```
+
+go to https://wp.osieee.org and set up
