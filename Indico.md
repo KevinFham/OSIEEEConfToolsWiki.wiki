@@ -8,6 +8,8 @@ Links to Indico: [Repo](https://github.com/indico/indico.git) | [Documentation](
 
 Step-by-step instructions for setting up the [Indico Docker container](https://github.com/indico/indico-containers) fitted with Gmail as a SMTP email service. Currently tested for Ubuntu 22.04.
 
+> Alternatively, [Mailgun](https://www.mailgun.com/pricing/) provides 100 emails/day in their free plan, along with a bunch of other neat features like usage statistics and APIs. Instructions for setting up SMTP using Mailgun are not detailed below, but Mailgun provides a [guide](https://help.mailgun.com/hc/en-us/articles/203380100-Where-can-I-find-my-API-keys-and-SMTP-credentials) for getting API keys for SMTP service.
+
 ### Requirements
 
 | Software | Package Name | Version | Notes |
@@ -123,6 +125,15 @@ sudo unlink /etc/nginx/sites-enabled/default
     ```
 
 ### 6. Certbot
+
+So long as your DNS settings are correct, Certbot will handle all the NGINX routing for your domains' certificate traffic for HTTPS.
+
+```sh
+sudo apt install certbot python3-certbot-nginx
+sudo certbot --nginx -d <YOUR-HOST-NAME>
+sudo certbot --nginx -d indico.<YOUR-HOST-NAME>
+sudo nginx -s reload
+```
 
 ## Development
 
