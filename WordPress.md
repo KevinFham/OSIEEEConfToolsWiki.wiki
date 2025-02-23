@@ -28,7 +28,7 @@ edit nginx.conf file ([ref](https://www.digitalocean.com/community/tutorials/how
 server {
         server_name wp.osieee.org www.wp.osieee.org;
         index index.html index.htm index.php;
-        root /home/hub;
+        root /location/to/wordpress;
         location / {
                 try_files $uri $uri/ =404;
         }
