@@ -54,3 +54,8 @@ install and configure phpmyadmin ([ref1](https://ubuntu.com/server/docs/how-to-i
 sudo apt install phpmyadmin
 sudo ln -s /usr/share/phpmyadmin /location/to/wordpress/phpmyadmin
 ```
+
+edit line 62 in `/etc/phpmyadmin/config.inc.php`
+```
+$cfg['Servers'][$i]['host'] = '127.0.0.1'
+```
