@@ -11,6 +11,7 @@
 sudo apt install mysql-server && sudo systemctl restart mysql.service
 sudo apt install php-fpm php-mysql
 ```
+if necessary, change `bind_address` of the sql server within `/etc/mysql/mysql.conf.d/mysqld.cnf`
 
 edit nginx.conf file ([ref](https://www.digitalocean.com/community/tutorials/how-to-install-linux-nginx-mysql-php-lemp-stack-on-ubuntu-20-04)):
 ```conf
