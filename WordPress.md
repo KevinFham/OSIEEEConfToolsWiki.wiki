@@ -11,7 +11,17 @@
 sudo apt install mysql-server && sudo systemctl restart mysql.service
 sudo apt install php-fpm php-mysql
 ```
-if necessary, change `bind_address` of the sql server within `/etc/mysql/mysql.conf.d/mysqld.cnf`
+if sql db is elsewhere, change `bind_address` of the sql server within `/etc/mysql/mysql.conf.d/mysqld.cnf`
+
+use the mysql client and create the database fit with user/pass, etc. ([ref](https://developer.wordpress.org/advanced-administration/before-install/creating-database/#using-the-mysql-client)):
+```
+$ sudo mysql
+mysql> CREATE DATABASE wordpress;
+mysql> CREATE USER "wordpressusername"@"localhost" IDENTIFIED BY "password";
+mysql> GRANT ALL PRIVILEGES ON wordpress.* TO "wordpressusername"@"localhost";
+mysql> FLUSH PRIVILEGES; 
+mysql> EXIT
+```
 
 edit nginx.conf file ([ref](https://www.digitalocean.com/community/tutorials/how-to-install-linux-nginx-mysql-php-lemp-stack-on-ubuntu-20-04)):
 ```conf
@@ -54,9 +64,4 @@ install and configure phpmyadmin ([ref1](https://ubuntu.com/server/docs/how-to-i
 ```sh
 sudo apt install phpmyadmin
 sudo ln -s /usr/share/phpmyadmin /location/to/wordpress/phpmyadmin
-```
-
-edit line 62 in `/etc/phpmyadmin/config.inc.php`
-```
-$cfg['Servers'][$i]['host'] = '127.0.0.1'
 ```
