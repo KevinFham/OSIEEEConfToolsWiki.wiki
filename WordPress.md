@@ -60,7 +60,7 @@ tar -xzvf latest.tar.gz
 sudo chown -R "$USER":www-data wordpress
 ```
 
-install and configure phpmyadmin ([ref1](https://ubuntu.com/server/docs/how-to-install-and-configure-phpmyadmin) [ref2](https://developer.wordpress.org/advanced-administration/before-install/howto-install/) [ref3](https://www.digitalocean.com/community/tutorials/how-to-install-and-secure-phpmyadmin-with-nginx-on-an-ubuntu-20-04-server)):
+(optional) install and configure phpmyadmin ([ref1](https://ubuntu.com/server/docs/how-to-install-and-configure-phpmyadmin) [ref2](https://developer.wordpress.org/advanced-administration/before-install/howto-install/) [ref3](https://www.digitalocean.com/community/tutorials/how-to-install-and-secure-phpmyadmin-with-nginx-on-an-ubuntu-20-04-server)):
 ```sh
 sudo apt install phpmyadmin
 sudo ln -s /usr/share/phpmyadmin /location/to/wordpress/phpmyadmin
