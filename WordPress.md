@@ -4,15 +4,15 @@
 
 ### Requirements
 
-### 1. Dependencies
+### 1. everything else
 
-### 2. everything else
+[ref1](https://ubuntu.com/server/docs/install-and-configure-a-mysql-server) [ref2](https://www.digitalocean.com/community/tutorials/how-to-install-linux-nginx-mysql-php-lemp-stack-on-ubuntu-20-04)
 ```sh
 sudo apt install mysql-server && sudo systemctl restart mysql.service
 sudo apt install php-fpm php-mysql
 ```
 
-edit nginx.conf file
+edit nginx.conf file ([ref](https://www.digitalocean.com/community/tutorials/how-to-install-linux-nginx-mysql-php-lemp-stack-on-ubuntu-20-04)):
 ```conf
 server {
         server_name wp.osieee.org www.wp.osieee.org;
@@ -31,13 +31,12 @@ server {
 }
 ```
 
-edit "listen = " on line 36 of `/etc/php/8.1/fpm/pool.d/www.conf` to 
+edit "listen = " on line 36 of `/etc/php/8.1/fpm/pool.d/www.conf` to ([ref](https://serverfault.com/questions/457911/nginx-php-fpm-502-bad-gateway)):
 ```
 listen = 127.0.0.1:9000
 ```
 
-then 
-
+then:
 ```sh
 sudo systemctl restart php8.1-fpm.service 
 sudo nginx -s reload
